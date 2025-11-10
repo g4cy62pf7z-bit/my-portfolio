@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>이유경 · 대학생 포트폴리오</title>
+
+    <!-- 한 파일로 끝! 이 파일을 index.html로 저장해서 열면 됩니다. -->
+    <style>
+        :root{
+          --primary:#22c55e;     /* 메인 포인트 */
+          --accent:#2563eb;      /* 보조 포인트 */
+          --bg:#f7fafc;          /* 페이지 배경 */
+          --panel:#ffffff;       /* 카드 배경 */
+          --ink:#0f172a;         /* 본문 텍스트 */
+          --muted:#475569;       /* 보조 텍스트 */
+          --line:#e5e7eb;        /* 경계선 */
+          --radius:16px;
+          --shadow:0 10px 30px rgba(2,6,23,.08);
+          --shadow-strong:0 16px 48px rgba(2,6,23,.14);
+          --focus:0 0 0 3px rgba(37,99,235,.35);
+        }
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+          margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+          line-height:1.65; color:var(--ink);
+          background:
+            radial-gradient(1200px 600px at 10% -10%, #eafff2 0%, rgba(255,255,255,0) 60%),
+            radial-gradient(900px 500px at 110% 10%, #e3ebff 0%, rgba(255,255,255,0) 55%),
+            var(--bg);
+        }
+        img{max-width:100%; display:block}
+        a{color:var(--accent); text-decoration:none}
+        a:hover{text-decoration:underline}
+        :focus-visible{outline:none; box-shadow:var(--focus)}
+
+        /* 상단 네비게이션 */
+        .topbar{
+          position:sticky; top:0; z-index:30;
+          backdrop-filter: blur(6px);
+          background:rgba(255,255,255,.85);
+          border-bottom:1px solid var(--line);
+        }
+        .topbar .wrap{
+          max-width:980px; margin:0 auto; padding:12px 18px;
+          display:flex; align-items:center; justify-content:space-between;
+        }
+        .brand{font-weight:800}
+        .nav{display:flex; gap:16px; flex-wrap:wrap}
+        .nav a{color:#0f172a; opacity:.85; font-weight:700}
+        .nav a:hover{opacity:1}
+
+        /* 히어로 */
+        .hero{
+          max-width:980px; margin:0 auto; padding:44px 18px 16px;
+          display:grid; grid-template-columns:150px 1fr; gap:24px; align-items:center;
+        }
+        @media (max-width:800px){ .hero{grid-template-columns:1fr; text-align:center} }
+        .avatar{
+          width:150px; height:150px; border-radius:50%; object-fit:cover;
+          border:4px solid #fff; box-shadow:var(--shadow-strong); margin:0 auto;
+        }
+        .title{font-size:34px; margin:6px 0 2px; font-weight:900}
+        .subtitle{margin:0; color:var(--muted)}
+        .badge{
+          display:inline-block; padding:6px 10px; border-radius:999px;
+          background:#eafff2; color:#0b3d1f; border:1px solid #c6f6d5;
+          font-size:12px; font-weight:700; margin:8px 6px 0 0;
+        }
+        .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+        @media (max-width:800px){ .cta{justify-content:center} }
+        .btn{
+          display:inline-block; padding:10px 14px; border-radius:999px;
+          border:1px solid var(--line); background:#fff; color:var(--ink); font-weight:700;
+          transition:transform .06s ease, box-shadow .2s ease;
+        }
+        .btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+        .btn.primary{background:linear-gradient(180deg, #27d366, var(--primary)); color:#fff; border-color:#16a34a}
+
+        /* 섹션/카드 */
+        .section{max-width:980px; margin:20px auto; padding:0 18px}
+        h2{font-size:22px; margin:0 0 10px}
+        .panel{
+          background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+          box-shadow:var(--shadow); padding:18px;
+        }
+        .muted{color:var(--muted)}
+
+        /* 2열 레이아웃(반응형) */
+        .grid-2{display:grid; gap:14px; grid-template-columns: 1fr 1fr}
+        @media (max-width:900px){ .grid-2{grid-template-columns:1fr} }
+
+        /* 목록 스타일 */
+        .list{margin:0; padding-left:18px}
+        .list li{margin:6px 0}
+
+        /* 푸터 */
+        footer{max-width:980px; margin:40px auto; padding:0 18px 60px; color:#475569; text-align:center}
+    </style>
+</head>
+<body>
+<!-- 상단바 -->
+<header class="topbar" role="banner">
+    <div class="wrap">
+        <div class="brand">YOUKYUNG · Portfolio</div>
+        <nav class="nav" aria-label="메뉴">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#edu">Education</a>
+            <a href="#cert">Certificates</a>
+            <a href="#activity">Activities</a>
+            <a href="#exp">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- 히어로 -->
+<section id="home" class="hero" aria-label="소개">
+    <!-- 프로필 사진 파일명을 본인 사진 이름으로 바꿔도 됩니다 -->
+    <img class="avatar" src="KakaoTalk_20251103_205437074.jpg" alt="프로필 사진">
+    <div>
+        <h1 class="title">코딩하는 빅데이터 분석가 지망생, 이유경</h1>
+        <p class="subtitle">공주대학교 3학년(22학번) · 23세 · MBTI ISFP</p>
+        <div>
+            <span class="badge">데이터 · 코딩 · 시각화</span>
+            <span class="badge">문제정의 → 분석 → 전달</span>
+        </div>
+        <div class="cta" role="group" aria-label="주요 링크">
+            <a class="btn primary" href="resume.pdf" download>📄 이력서 다운로드</a>
+            <a class="btn" href="mailto:youkyung@example.com">메일 보내기</a>
+            <a class="btn" href="https://github.com/yourid" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+    </div>
+</section>
+
+<!-- About (자기소개) -->
+<section id="about" class="section">
+    <div class="panel">
+        <h2>About</h2>
+        <p class="muted">
+            컴퓨터와 데이터에 관심이 많고, 배운 내용을 실제 문제에 적용하는 것을 좋아합니다.
+            사용자/데이터 관점에서 문제를 정의하고, 코딩을 통해 해결책을 실험하며, 결과를 누구나 이해하도록 정리합니다.
+            장기적으로는 실무 데이터 파이프라인과 대시보드를 다루는 빅데이터 분석가가 되는 것이 목표입니다.
+        </p>
+        <ul class="list">
+            <li><strong>목표</strong> : 코딩 역량을 바탕으로 한 빅데이터 분석가</li>
+            <li><strong>관심</strong> : Python, 데이터 처리/시각화, 서비스 개선</li>
+            <li><strong>성향</strong> : ISFP · 차분하게 집중하고 꾸준히 성장</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Education -->
+<section id="edu" class="section">
+    <div class="panel">
+        <h2>Education</h2>
+        <ul class="list">
+            <li><strong>공주대학교</strong> · 3학년(22학번)</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Certificates -->
+<section id="cert" class="section">
+    <div class="panel">
+        <h2>Certificates</h2>
+        <ul class="list">
+            <li><strong>ADSP</strong> (데이터분석 준전문가) — 취득</li>
+            <li><strong>ITQ</strong> — 한글 / 파워포인트</li>
+            <li><strong>컴퓨터활용능력 1급</strong> — 필기 합격</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Activities (대회/공모전 등) -->
+<section id="activity" class="section">
+    <div class="panel">
+        <h2>Activities</h2>
+        <ul class="list">
+            <li><strong>AI 금융 우리은행 공모전</strong> — 참가 (데이터 기반 아이디어 기획·분석 경험)</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Experience (경력) -->
+<section id="exp" class="section">
+    <div class="panel">
+        <h2>Experience</h2>
+        <ul class="list">
+            <li><strong>카페 근무 경력 3년</strong> — 고객 응대, 매장 운영, 책임감과 꾸준함</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Skills (심플 버전) -->
+<section id="skills" class="section">
+    <div class="panel">
+        <h2>Skills</h2>
+        <div class="grid-2">
+            <div class="panel">
+                <strong>언어/도구</strong>
+                <ul class="list">
+                    <li>Python (기초 문법, 데이터 처리)</li>
+                    <li>Excel / PowerPoint</li>
+                    <li>SQL (기초)</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <strong>강점</strong>
+                <ul class="list">
+                    <li>문제 정의 → 데이터 수집/정리 → 결과 전달</li>
+                    <li>꾸준한 학습과 기록, 성과 정리</li>
+                    <li>서비스/사용자 관점에서 생각하기</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section">
+    <div class="panel">
+        <h2>Contact</h2>
+        <p class="muted">프로젝트/협업 제안은 언제든 환영합니다.</p>
+        <p>📮 <a href="mailto:youkyung@example.com">youkyung@example.com</a></p>
+    </div>
+</section>
+
+<footer>
+    <small>© <span id="year"></span> YOUKYUNG. All rights reserved.</small>
+</footer>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
